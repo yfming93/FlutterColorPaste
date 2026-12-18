@@ -1,0 +1,29 @@
+/// @Author: 袁凤鸣
+/// @Date: 2026-12-18
+/// @LastEditors: 袁凤鸣
+/// @LastEditTime: 2026-12-18 17:55:54
+/// @FilePath: build.gradle
+/// @Description: 使用本机 Android Studio SDK 离线构建插件
+plugins { id 'java' }
+version = '1.0.0'
+def sdk = providers.environmentVariable('STUDIO_HOME').getOrElse('/Applications/Android Studio.app/Contents')
+dependencies {
+    compileOnly fileTree(dir: new File(sdk, 'lib'), include: '*.jar')
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-proc:none', '-Xlint:deprecation']
+}
+tasks.register('rulesTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'cn.mingo.color.RulesTest'
+}
+test { enabled = false }
+check.dependsOn rulesTest
+tasks.register('buildPlugin', Zip) {
+    dependsOn check, jar
+    archiveFileName = "FlutterColorPaste-${version}.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    into('FlutterColorPaste/lib') { from jar }
+}

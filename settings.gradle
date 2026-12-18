@@ -1,0 +1,7 @@
+/// @Author: 袁凤鸣
+/// @Date: 2026-12-18
+/// @LastEditors: 袁凤鸣
+/// @LastEditTime: 2026-12-18 17:55:54
+/// @FilePath: settings.gradle
+/// @Description: 设置插件工程名称
+rootProject.name = 'FlutterColorPaste'

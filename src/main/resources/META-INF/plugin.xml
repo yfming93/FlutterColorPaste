@@ -1,0 +1,28 @@
+<!--
+/// @Author: 袁凤鸣
+/// @Date: 2026-12-18
+/// @LastEditors: 袁凤鸣
+/// @LastEditTime: 2026-12-18 17:59:23
+/// @FilePath: src/main/resources/META-INF/plugin.xml
+/// @Description: 注册 Dart 智能粘贴与开关
+-->
+<idea-plugin>
+  <id>cn.mingo.flutter.color.paste</id>
+  <name>Flutter Color Paste</name>
+  <vendor>袁凤鸣</vendor>
+  <version>1.0.0</version>
+  <idea-version since-build="262" until-build="262.*"/>
+  <description>Flutter Color Paste converts pasted HEX and RGB colors to Dart Color expressions. 在 Dart 编辑器粘贴设计色值时自动生成 Flutter Color 表达式，支持选区替换，保持八位色值原顺序。可在工具菜单关闭。</description>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lang</depends>
+  <depends>Dart</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <copyPastePreProcessor implementation="cn.mingo.color.ColorProcessor"/>
+    <editorActionHandler action="EditorPaste" implementationClass="cn.mingo.color.AlphaHandler" order="first"/>
+  </extensions>
+  <actions>
+    <action id="cn.mingo.color.Toggle" class="cn.mingo.color.ColorToggle" text="Flutter Color Paste" description="在 Dart 文件中智能粘贴 Flutter 颜色">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>
